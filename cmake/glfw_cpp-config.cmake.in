@@ -1,0 +1,7 @@
+include(CMakeFindDependencyMacro)
+find_dependency(Threads)
+include("${CMAKE_CURRENT_LIST_DIR}/glfw_cpp-targets.cmake")
+if(@glfw_cpp_no_backend@)
+    message(WARNING "This glfw_cpp was built without X11 and Wayland: it cannot open windows. "
+                    "Install the development packages listed in its README and build it again.")
+endif()
