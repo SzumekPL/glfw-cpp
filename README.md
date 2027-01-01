@@ -255,7 +255,7 @@ The test does not need a screen and shows nothing: it works on the platform `Pla
 <br>
 
 - **CI** (`.github/workflows/ci.yml`) builds the project and runs the tests on every push to `main` and every PR: GCC and Clang on Ubuntu, MSVC on Windows, in Debug and Release (C++23), GCC in C++17, and GCC with ASan and UBSan (leaks, double free, access outside a buffer, undefined behavior). After the tests it installs the package and builds `test/consumer` with `find_package`, like another project would.
-- **Upstream** (`.github/workflows/upstream.yml`) checks every Monday if there is a newer GLFW release tag. If yes, it updates the first `GIT_TAG`, builds, runs the tests and opens an issue `Upstream <tag>: tests passed/failed` with the result and a ready change for `CMakeLists.txt` (one issue for each release). You can also start it by hand (Actions → Upstream → Run workflow). It sees only tags with three numbers, like `3.5.1`; GLFW has also had two (`3.4`), and it does not notice such a release.
+- **Upstream** (`.github/workflows/upstream.yml`) checks every Monday if there is a newer GLFW release tag. If yes, it updates the first `GIT_TAG`, builds, runs the tests and opens an issue `Upstream <tag>: tests passed/failed` with the result and a ready change for `CMakeLists.txt` (one issue for each release). You can also start it by hand (Actions → Upstream → Run workflow).
 - The Ubuntu machines in CI do not have the X11 and Wayland packages, so GLFW is built there only with the Null platform: **the X11 and Wayland backends are not even compiled in CI.**
 
 </details>
